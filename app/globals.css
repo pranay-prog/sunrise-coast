@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+/* ── Design tokens. Defaults are the "Pre-dawn" theme; other themes override
+   the same variables further down. ink = surfaces (page → raised), mist = text
+   (muted → strong), white = overlay tint (inverted in the light theme), snow =
+   always white (text on sky gradients), night = always dark (text on bright fills). ── */
+@theme {
+  --color-ink-950: #0c0f22;
+  --color-ink-900: #121530;
+  --color-ink-800: #1a1e3c;
+  --color-ink-700: #242a4d;
+  --color-ink-600: #323a63;
+  --color-snow: #ffffff;
+  --color-night: #14111f;
+  --color-mist-400: #8b90ad;
+  --color-mist-300: #a9adc8;
+  --color-mist-200: #cfd1e3;
+  --color-mist-100: #eceaf4;
+
+  --color-ember: #f6a96b;
+  --color-coral: #f47a63;
+  --color-magenta: #ee4f8a;
+  --color-lavender: #b29ccf;
+  --color-slate: #7c86a6;
+  --color-sun: #ffd27a;
+
+  --color-good: #7fd4a8;
+  --color-warn: #f3c969;
+  --color-bad: #f2777a;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --animate-shimmer: shimmer 1.8s ease-in-out infinite;
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 0.9; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+:root {
+  color-scheme: dark;
+  --glow: #2a2066;
+  --glow-2: #3b1f4a;
+}
+
+:root[data-theme="ocean"] {
+  --color-ink-950: #061a24;
+  --color-ink-900: #0a2330;
+  --color-ink-800: #0f2f3f;
+  --color-ink-700: #163d50;
+  --color-ink-600: #205068;
+  --color-mist-400: #84a9b8;
+  --color-mist-300: #a6c6d2;
+  --color-mist-200: #cfe3ea;
+  --color-mist-100: #ebf6f9;
+  --color-ember: #ffb27a;
+  --color-lavender: #8fc7e0;
+  --glow: #0d4a63;
+  --glow-2: #0f3b4a;
+}
+
+:root[data-theme="dusk"] {
+  --color-ink-950: #180c14;
+  --color-ink-900: #22111c;
+  --color-ink-800: #2e1825;
+  --color-ink-700: #3d2131;
+  --color-ink-600: #532d42;
+  --color-mist-400: #b8939d;
+  --color-mist-300: #d2b0b8;
+  --color-mist-200: #ead3d7;
+  --color-mist-100: #faeeee;
+  --color-ember: #ff9a6b;
+  --glow: #5c1f3a;
+  --glow-2: #6b2f1f;
+}
+
+:root[data-theme="daybreak"] {
+  color-scheme: light;
+  --color-ink-950: #fbf5ec;
+  --color-ink-900: #ffffff;
+  --color-ink-800: #f4ece0;
+  --color-ink-700: #ebe0d1;
+  --color-ink-600: #d8c9b6;
+  --color-mist-400: #6b6479;
+  --color-mist-300: #514a62;
+  --color-mist-200: #3a344b;
+  --color-mist-100: #1f1b2e;
+  --color-white: #2a2340;
+  --color-ember: #d9672b;
+  --color-coral: #d9543f;
+  --color-magenta: #d3386f;
+  --color-lavender: #7d62a8;
+  --color-sun: #d99a1c;
+  --color-good: #1f8f5c;
+  --color-warn: #a8740a;
+  --color-bad: #c93c41;
+  --glow: #ffd7b0;
+  --glow-2: #ffc6cf;
+}
+
+/* Content drawn on a sky gradient or dark illustration keeps light-on-dark
+   colours whatever the page theme is. */
+.on-sky {
+  --color-ink-950: #0c0f22;
+  --color-ink-900: #121530;
+  --color-ink-800: #1a1e3c;
+  --color-mist-400: #b6bad3;
+  --color-mist-300: #cdd0e4;
+  --color-mist-200: #e2e4f0;
+  --color-mist-100: #ffffff;
+  --color-white: #ffffff;
+  --color-ember: #f6a96b;
+  --color-sun: #ffd27a;
+  --color-good: #7fd4a8;
+  --color-warn: #f3c969;
+  --color-bad: #f2777a;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink-950);
+}
+
+body {
+  background:
+    radial-gradient(1000px 520px at 20% -220px, var(--glow) 0%, transparent 70%),
+    radial-gradient(900px 480px at 90% -260px, var(--glow-2) 0%, transparent 70%),
+    var(--color-ink-950);
+  background-attachment: fixed;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  color: var(--color-mist-100);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #ee4f8a55;
+}
+
+/* Hide scrollbars on horizontal rails but keep them scrollable. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Fine film grain over sky gradients so they don't band. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Range input used by the twilight scrubber. */
+input[type="range"].scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  width: 100%;
+  height: 44px;
+  cursor: grab;
+}
+input[type="range"].scrubber:active {
+  cursor: grabbing;
+}
+input[type="range"].scrubber::-webkit-slider-runnable-track {
+  height: 44px;
+  background: transparent;
+}
+input[type="range"].scrubber::-moz-range-track {
+  height: 44px;
+  background: transparent;
+}
+input[type="range"].scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 44px;
+  border-radius: 999px;
+  background: #fff;
+  border: 3px solid var(--color-ink-950);
+  box-shadow: 0 0 0 1px #fff6, 0 0 18px #ffd27a99;
+}
+input[type="range"].scrubber::-moz-range-thumb {
+  width: 16px;
+  height: 38px;
+  border-radius: 999px;
+  background: #fff;
+  border: 3px solid var(--color-ink-950);
+  box-shadow: 0 0 0 1px #fff6, 0 0 18px #ffd27a99;
+}
+input[type="range"].scrubber:focus-visible {
+  outline: 2px solid var(--color-sun);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* MapLibre controls follow the theme */
+.maplibregl-ctrl-attrib {
+  background: color-mix(in oklab, var(--color-ink-900) 80%, transparent) !important;
+  color: var(--color-mist-400) !important;
+  font-size: 10px;
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--color-mist-300) !important;
+}
+.maplibregl-ctrl-group {
+  background: var(--color-ink-800) !important;
+  border: 1px solid var(--color-ink-600);
+}
+.maplibregl-ctrl-group button + button {
+  border-top-color: var(--color-ink-600) !important;
+}
+:root:not([data-theme="daybreak"]) .maplibregl-ctrl-icon {
+  filter: invert(0.85);
+}
